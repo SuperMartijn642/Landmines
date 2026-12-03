@@ -1,16 +1,49 @@
 {
   "replace": false,
   "values": [
-    "landmines:fake_landmine",
-    "landmines:launch_landmine",
-    "landmines:fire_landmine",
-    "landmines:levitation_landmine",
-    "landmines:explosive_landmine",
-    "landmines:snow_landmine",
-    "landmines:lightning_landmine",
-    "landmines:arrows_landmine",
-    "landmines:potion_landmine",
-    "landmines:teleport_landmine",
-    "landmines:zombie_landmine"
+    {
+      "id": "landmines:fire_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:lightning_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:explosive_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:launch_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:fake_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:snow_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:teleport_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:levitation_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:arrows_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:potion_landmine",
+      "required": true
+    },
+    {
+      "id": "landmines:zombie_landmine",
+      "required": true
+    }
   ]
 }
