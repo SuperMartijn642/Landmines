@@ -4,12 +4,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.supermartijn642.core.ClientUtils;
 import com.supermartijn642.core.render.CustomBlockEntityRenderer;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -18,6 +18,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
+
+import java.util.List;
 
 /**
  * Created 7/9/2021 by SuperMartijn642
@@ -45,9 +47,8 @@ public class LandmineRenderer implements CustomBlockEntityRenderer<LandmineBlock
         BlockPos pos = entity.getBlockPos();
         long seed = visualState.getSeed(pos);
         RandomSource random = context.randomSource(seed);
-        QuadEmitter emitter = state.blockRenderState.setupMesh(IDENTITY_MATRIX, model.hasMaterialFlag(level, pos, visualState, random, BakedQuad.FLAG_TRANSLUCENT));
-        random.setSeed(seed);
-        model.emitQuads(emitter, level, pos, visualState, random, _ -> false);
+        List<BlockStateModelPart> parts = state.blockRenderState.setupModel(IDENTITY_MATRIX, model.hasMaterialFlag(BakedQuad.FLAG_TRANSLUCENT));
+        model.collectParts(random, parts);
         IntList tintLayers = state.blockRenderState.tintLayers();
         for(BlockTintSource tintSource : ClientUtils.getMinecraft().getBlockColors().getTintSources(visualState))
             tintLayers.add(tintSource.colorInWorld(visualState, level, pos));

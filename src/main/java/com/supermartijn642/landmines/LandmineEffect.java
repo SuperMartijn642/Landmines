@@ -116,7 +116,7 @@ public interface LandmineEffect {
 
                     for(int i = 0; i < 16; ++i){
                         double teleportX = entity.getX() + (level.getRandom().nextDouble() - 0.5) * 2 * range;
-                        double teleportY = Mth.clamp(entity.getY() + (level.getRandom().nextDouble() - 0.5) * 2 * range, 0, level.getHeight() - 1);
+                        double teleportY = Math.clamp(entity.getY() + (level.getRandom().nextDouble() - 0.5) * 2 * range, 0, level.getHeight() - 1);
                         double teleportZ = entity.getZ() + (level.getRandom().nextDouble() - 0.5) * 2 * range;
                         if(entity.isPassenger())
                             entity.stopRiding();
