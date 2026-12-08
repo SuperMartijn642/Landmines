@@ -22,6 +22,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -51,7 +52,7 @@ public class LandmineBlock extends BaseBlock implements EntityHoldingBlock, Simp
     public final LandmineType type;
 
     public LandmineBlock(LandmineType type){
-        super(false, BlockProperties.create().mapColor(MapColor.COLOR_GRAY).sound(SoundType.METAL).destroyTime(0.5f).explosionResistance(0.5f));
+        super(false, BlockProperties.create().mapColor(MapColor.COLOR_GRAY).sound(BlockSoundSets.METAL).destroyTime(0.5f).explosionResistance(0.5f));
         this.type = type;
 
         this.registerDefaultState(this.defaultBlockState().setValue(ON, false).setValue(BlockStateProperties.WATERLOGGED, false));
@@ -82,7 +83,7 @@ public class LandmineBlock extends BaseBlock implements EntityHoldingBlock, Simp
 
     @Override
     public FluidState getFluidState(BlockState state){
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
