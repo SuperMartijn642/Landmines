@@ -1,3 +1,5 @@
+## Update to Minecraft 1.20.4
+
 ### Landmines 1.0.7a
 - Fixed crash with Jade
 
