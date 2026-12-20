@@ -2,13 +2,13 @@
   "parent": "minecraft:recipes/root",
   "display": {
     "icon": {
-      "item": "landmines:snow_landmine"
+      "item": "landmines:lightning_landmine"
     },
     "title": {
-      "translate": "landmines.advancement.recipes/snow_landmine.title"
+      "translate": "landmines.advancement.recipes/landmines/lightning_landmine.title"
     },
     "description": {
-      "translate": "landmines.advancement.recipes/snow_landmine.description"
+      "translate": "landmines.advancement.recipes/landmines/lightning_landmine.description"
     },
     "frame": "task",
     "show_toast": false,
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "landmines:snow_landmine"
+        "recipe": "landmines:lightning_landmine"
       }
     },
     "recipe_condition": {
@@ -28,7 +28,7 @@
         "items": [
           {
             "items": [
-              "minecraft:ice"
+              "minecraft:end_rod"
             ]
           }
         ]
@@ -43,7 +43,7 @@
   ],
   "rewards": {
     "recipes": [
-      "landmines:snow_landmine"
+      "landmines:lightning_landmine"
     ]
   }
 }
