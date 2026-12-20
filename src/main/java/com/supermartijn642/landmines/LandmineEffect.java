@@ -125,9 +125,9 @@ public interface LandmineEffect {
                     double entityZ = entity.getPositionVector().z;
 
                     for(int i = 0; i < 16; ++i){
-                        double teleportX = entity.getPositionVector().x + (level.rand.nextDouble() - 0) * 2 * range;
-                        double teleportY = MathHelper.clamp(entity.getPositionVector().y + (level.rand.nextDouble() - 0.5) * 2 * range, 0, level.getHeight() - 1);
-                        double teleportZ = entity.getPositionVector().z + (level.rand.nextDouble() - 0) * 2 * range;
+                        double teleportX = entity.getPositionVector().x + (level.rand.nextDouble() - 0.5) * 2 * range;
+                        double teleportY = MathHelper.clamp(entity.getPositionVector().y + (level.rand.nextDouble() - 0.5) * 2 * range, 0, level.getActualHeight() - 1);
+                        double teleportZ = entity.getPositionVector().z + (level.rand.nextDouble() - 0.5) * 2 * range;
                         if(entity.isRiding()){
                             entity.dismountRidingEntity();
                         }
