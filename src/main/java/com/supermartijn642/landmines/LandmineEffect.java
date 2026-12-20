@@ -112,6 +112,8 @@ public interface LandmineEffect {
     LandmineEffect TELEPORT = (level, pos, stack) -> {
         if(!level.isClientSide()){
             double range = LandminesConfig.teleportRange.get();
+            int minY = level.getMinY();
+            int maxY = minY + ((ServerLevel)level).getLogicalHeight() - 1;
             level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(0.7))
                 .forEach(entity -> {
                     double entityX = entity.getX();
@@ -120,7 +122,7 @@ public interface LandmineEffect {
 
                     for(int i = 0; i < 16; ++i){
                         double teleportX = entity.getX() + (level.getRandom().nextDouble() - 0.5) * 2 * range;
-                        double teleportY = Mth.clamp(entity.getY() + (level.getRandom().nextDouble() - 0.5) * 2 * range, 0, level.getHeight() - 1);
+                        double teleportY = Mth.clamp(entity.getY() + (level.getRandom().nextDouble() - 0.5) * 2 * range, minY, maxY);
                         double teleportZ = entity.getZ() + (level.getRandom().nextDouble() - 0.5) * 2 * range;
                         if(entity.isPassenger())
                             entity.stopRiding();
