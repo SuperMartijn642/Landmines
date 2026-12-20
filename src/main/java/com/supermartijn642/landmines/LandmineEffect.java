@@ -161,7 +161,7 @@ public interface LandmineEffect {
 
                         IBlockState state = Blocks.SNOW_LAYER.getDefaultState();
                         state = state.withProperty(BlockSnow.LAYERS, level.rand.nextInt(layers) + 1);
-                        if(!Blocks.SNOW_LAYER.canPlaceBlockAt(level, pos))
+                        if(!Blocks.SNOW_LAYER.canPlaceBlockAt(level, pos.add(x, y, z)))
                             continue;
 
                         level.setBlockState(pos.add(x, y, z), state, 1 | 2);
