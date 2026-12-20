@@ -33,14 +33,16 @@ public class LandmineBlockEntity extends BaseBlockEntity implements TickableBloc
 
     @Override
     public void update(){
-        if(this.state == LandmineState.ARMED){
-            if(this.cooldown > 0)
-                this.cooldown--;
-        }else if(this.state == LandmineState.TRIGGERED){
-            if(!this.collision)
-                this.trigger();
-            else
-                this.collision = false;
+        if(!this.level.isClientSide){
+            if(this.state == LandmineState.ARMED){
+                if(this.cooldown > 0)
+                    this.cooldown--;
+            }else if(this.state == LandmineState.TRIGGERED){
+                if(!this.collision)
+                    this.trigger();
+                else
+                    this.collision = false;
+            }
         }
         this.renderTransitionTicks++;
     }
@@ -76,6 +78,9 @@ public class LandmineBlockEntity extends BaseBlockEntity implements TickableBloc
     }
 
     public void onEntityCollide(Entity entity){
+        if(this.level.isClientSide)
+            return;
+
         if(this.state == LandmineState.ARMED){
             if(this.cooldown > 0)
                 return;
@@ -100,6 +105,7 @@ public class LandmineBlockEntity extends BaseBlockEntity implements TickableBloc
             this.updateState(LandmineState.UNARMED);
             this.stack = ItemStack.EMPTY;
             this.collision = false;
+            this.dataChanged();
         }else if(this.getBlockState().getBlock() instanceof LandmineBlock)
             this.level.removeBlock(this.getBlockPos(), false);
 
