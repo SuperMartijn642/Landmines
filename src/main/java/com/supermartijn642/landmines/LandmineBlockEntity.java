@@ -104,9 +104,9 @@ public class LandmineBlockEntity extends BaseBlockEntity implements TickableBloc
 
     private void trigger(){
         ItemStack stack = this.stack;
+        this.stack = ItemStack.EMPTY;
         if(this.type.reusable.get()){
             this.updateState(LandmineState.UNARMED);
-            this.stack = ItemStack.EMPTY;
             this.collision = false;
             this.dataChanged();
         }else if(this.getBlockState().getBlock() instanceof LandmineBlock)
