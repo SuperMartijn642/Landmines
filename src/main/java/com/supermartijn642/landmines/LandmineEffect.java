@@ -107,8 +107,12 @@ public interface LandmineEffect {
     };
 
     LandmineEffect LAUNCH = (level, pos, stack) -> {
+        double force = LandminesConfig.launchForce.get();
         level.getEntitiesOfClass(Entity.class, new AABB(pos).inflate(0.3))
-            .forEach(entity -> entity.push(0, LandminesConfig.launchForce.get(), 0));
+            .forEach(entity -> {
+                entity.push(0, force, 0);
+                entity.hurtMarked = true;
+            });
         level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1, 0.8f);
     };
 
