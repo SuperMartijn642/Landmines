@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 public enum LandmineType {
 
     EXPLOSIVE(LandminesConfig.explosionReusable, false, null, null, LandmineEffect.EXPLOSION, "Explosive", "Explodes when triggered."),
-    POTION(LandminesConfig.potionReusable, false, stack -> stack.getItem() == Items.SPLASH_POTION || stack.getItem() == Items.LINGERING_POTION, Items.POTION, LandmineEffect.POTION, "Potion", "Throws a potion when triggered."),
+    POTION(LandminesConfig.potionReusable, false, stack -> stack.getItem() == Items.SPLASH_POTION || stack.getItem() == Items.LINGERING_POTION, Items.SPLASH_POTION, LandmineEffect.POTION, "Potion", "Throws a potion when triggered."),
     LAUNCH(LandminesConfig.launchReusable, true, null, null, LandmineEffect.LAUNCH, "Launch", "Launches players and mobs into the air when triggered."),
     TELEPORT(LandminesConfig.teleportReusable, false, stack -> stack.getItem() == Items.CHORUS_FRUIT, Items.CHORUS_FRUIT, LandmineEffect.TELEPORT, "Teleport", "Teleports players and mobs when triggered."),
     FIRE(LandminesConfig.fireReusable, false, stack -> stack.getItem() == Items.FIRE_CHARGE, Items.FIRE_CHARGE, LandmineEffect.FIRE, "Fire", "Sets players and mobs on fire when triggered."),
