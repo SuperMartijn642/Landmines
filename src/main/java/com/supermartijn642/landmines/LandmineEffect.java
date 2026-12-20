@@ -106,8 +106,12 @@ public interface LandmineEffect {
     };
 
     LandmineEffect LAUNCH = (level, pos, stack) -> {
+        double force = LandminesConfig.launchForce.get();
         level.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(pos).grow(0.3))
-            .forEach(entity -> entity.addVelocity(0, LandminesConfig.launchForce.get(), 0));
+            .forEach(entity -> {
+                entity.addVelocity(0, force, 0);
+                entity.velocityChanged = true;
+            });
         level.playSound(null, pos, SoundEvents.BLOCK_PISTON_EXTEND, SoundCategory.BLOCKS, 1, 0.8f);
     };
 
