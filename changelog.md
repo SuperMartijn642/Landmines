@@ -1,3 +1,5 @@
+## Update to Minecraft 1.20.4
+
 ### Landmines 1.0.7
 - Added a config option for the fire duration from the fire landmine
 
