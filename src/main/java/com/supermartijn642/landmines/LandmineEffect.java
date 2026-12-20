@@ -45,7 +45,7 @@ public interface LandmineEffect {
 
     LandmineEffect POTION = (level, pos, stack) -> {
         if(!level.isClientSide()){
-            PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+            PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
             if(contents.is(Potions.WATER)){ // water potion
                 AABB area = new AABB(pos).inflate(4, 2, 4);
                 List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isSensitiveToWater() || e.isOnFire());
@@ -59,7 +59,7 @@ public interface LandmineEffect {
                     }
                 }
             }else if(contents.hasEffects()){
-                List<MobEffectInstance> mobEffects = contents.customEffects();
+                Iterable<MobEffectInstance> mobEffects = contents.getAllEffects();
                 if(stack.getItem() == Items.LINGERING_POTION){ // lingering potion
                     AreaEffectCloud effectCloud = new AreaEffectCloud(level, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5);
                     effectCloud.setRadius(3);
@@ -94,7 +94,7 @@ public interface LandmineEffect {
                 }
             }
 
-            int i = contents.potion().get().value().hasInstantEffects() ? 2007 : 2002;
+            int i = contents.potion().isPresent() && contents.potion().get().value().hasInstantEffects() ? 2007 : 2002;
             level.levelEvent(i, pos, contents.getColor());
         }
     };
