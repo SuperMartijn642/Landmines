@@ -64,6 +64,8 @@ public class LandmineBlock extends BaseBlock implements EntityHoldingBlock, Simp
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState state2, LevelAccessor level, BlockPos pos, BlockPos pos2){
+        if(state.getValue(BlockStateProperties.WATERLOGGED))
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         return state.canSurvive(level, pos) ? super.updateShape(state, direction, state2, level, pos, pos2) : Blocks.AIR.defaultBlockState();
     }
 
